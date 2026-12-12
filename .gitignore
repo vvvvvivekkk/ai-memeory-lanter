@@ -1,0 +1,32 @@
+# Python
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+*.pyc
+.env
+
+# Node
+frontend/node_modules/
+frontend/.vite/
+
+# Storage (user uploads)
+backend/storage/photos/*
+backend/storage/audio/*
+backend/storage/tiles/*
+backend/storage/thumbs/*
+backend/storage/db.sqlite
+backend/storage/settings.json
+backend/storage/tts/
+!backend/storage/*/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Generated music library (created on first run)
+backend/storage/music/library/
