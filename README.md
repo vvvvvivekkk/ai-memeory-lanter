@@ -5,6 +5,9 @@
 Group 5 · CCU *Introduction to Multimedia Technology* (115-1) · Prof. 江振國
 Vivek · Logesh · Praney · Yang Zheng-Wen · Huang Shih-Kai
 
+**Code:** https://github.com/vvvvvivekkk/ai-memeory-lanter
+**Status (Dec 2026):** working end to end — tested with real photos, Mandarin voice answers, Whisper, Qwen2.5-3B and FFmpeg (see [§ 9 Tested](#9-tested)).
+
 ---
 
 ## 1. What it does
@@ -42,7 +45,8 @@ No cloud, no accounts, no API keys needed. Family photos never leave the compute
 | **Python** | 3.11 or 3.12 | runs the backend | https://www.python.org/downloads/ — tick **"Add python.exe to PATH"** |
 | **FFmpeg** | any recent | audio conversion + making the film | `winget install Gyan.FFmpeg` (setup.bat does this) |
 | **Ollama** | latest | the local story AI | `install_ollama.bat` or https://ollama.com/download |
-| Node.js | 20 LTS or newer | *only* if you change the frontend code | https://nodejs.org |
+| **Node.js** | 20 LTS or newer | builds the web page (`setup.bat` needs it) | https://nodejs.org |
+| Git | any | only to download the code with `git clone` | https://git-scm.com |
 | Chrome / Edge | latest | to use the app (mic works on `localhost`) | — |
 
 ### Downloaded once (automatic)
@@ -51,12 +55,27 @@ No cloud, no accounts, no API keys needed. Family photos never leave the compute
 | Python packages (`backend/requirements.txt`) | ~1 GB | `backend/venv/` |
 | Whisper **small** speech model | ~460 MB | `C:\Users\<you>\.cache\huggingface\` |
 | Ollama **qwen2.5:3b** story model | ~1.9 GB | `C:\Users\<you>\.ollama\models\` |
-| Music (4 tracks, composed by the app) | ~8 MB | `backend/storage/music/library/` (already included) |
-| Frontend | — | `frontend/dist/` (already built, included) |
+| Music (4 tracks, composed by the app) | ~8 MB | `backend/storage/music/library/` (made automatically on first start) |
+| Frontend | — | `frontend/dist/` (built by `setup.bat`; not stored on GitHub) |
 
 ---
 
-## 3. Start the project — the easy way (double-click)
+## 3. Get the code
+
+**Option A — Git** (in Command Prompt):
+```bat
+cd /d D:\
+git clone https://github.com/vvvvvivekkk/ai-memeory-lanter.git
+cd ai-memeory-lanter
+```
+**Option B — ZIP:** on the GitHub page click **Code → Download ZIP**, then unzip it (for example to `D:\Viv\mm`).
+
+> In this README, *project folder* means the folder that contains `README.md` and `run.bat`
+> (for example `D:\Viv\mm` on our demo laptop). Avoid folders with spaces or Chinese characters in the path.
+
+---
+
+## 4. Start the project — the easy way (double-click)
 
 Do steps 1–2 **once**, then step 3 every time.
 
@@ -70,20 +89,21 @@ Keep the black **run.bat** window open while you use the app. Close it to stop t
 
 ---
 
-## 4. Start the project — manually (step by step)
+## 5. Start the project — manually (step by step)
 
 Use this if a `.bat` file fails, or if you want to see exactly what happens.
 Open **Command Prompt** (press `Win`, type `cmd`, Enter) and run these commands one by one.
 
-### 4.1 One-time setup
+### 5.1 One-time setup
 ```bat
-:: 1. go to the project folder
-cd /d C:\Users\chunk\Desktop\Viv\mm
+:: 1. go to the project folder (change this to where YOUR copy is)
+cd /d D:\Viv\mm
 
 :: 2. check the tools are installed (each should print a version)
 python --version
 ffmpeg -version
 ollama --version
+node --version
 
 :: 3. create the Python virtual environment (a private folder for this project's packages)
 cd backend
@@ -106,7 +126,7 @@ python download_models.py
 ollama pull qwen2.5:3b
 ```
 
-### 4.2 Every time you start
+### 5.2 Every time you start
 **Window 1 — the story AI** (skip if the Ollama llama icon is already in the taskbar tray):
 ```bat
 ollama serve
@@ -114,7 +134,7 @@ ollama serve
 
 **Window 2 — the app:**
 ```bat
-cd /d C:\Users\chunk\Desktop\Viv\mm\backend
+cd /d D:\Viv\mm\backend
 venv\Scripts\activate
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
@@ -127,9 +147,9 @@ Uvicorn running on http://0.0.0.0:8000
 ```
 Then open **http://localhost:8000** in Chrome. Stop the app with **Ctrl + C**.
 
-### 4.3 Only if you change the frontend code
+### 5.3 Build the web page (first time, and after you change frontend code)
 ```bat
-cd /d C:\Users\chunk\Desktop\Viv\mm\frontend
+cd /d D:\Viv\mm\frontend
 npm install
 npm run build        :: makes frontend\dist, which the backend serves
 ```
@@ -137,7 +157,7 @@ For live editing use **`dev.bat`** (backend auto-reload on :8000 + Vite on http:
 
 ---
 
-## 5. How to use it (demo flow, ~3 minutes)
+## 6. How to use it (demo flow, ~3 minutes)
 
 1. **Home → ✨ Start a memory**
 2. Drop a photo, fill in **year / place / people** (the AI uses these — it cannot see the photo
@@ -155,7 +175,7 @@ recording) · **⛶ Theater** = big film · chapter buttons jump to *Title / The
 
 ---
 
-## 6. Settings
+## 7. Settings
 
 Most settings are on the **AI Models** page in the app (saved to `backend/storage/settings.json`):
 story AI provider + model, Whisper size, narrator voice, music, film look, questions per session.
@@ -186,7 +206,7 @@ generic opener (「這張照片裡有誰呢？」) and any question that invents
 
 ---
 
-## 7. Project files
+## 8. Project files
 
 ```
 mm/
@@ -196,6 +216,7 @@ mm/
 ├─ run.bat                 ← start the app (starts Ollama too)
 ├─ dev.bat                 ← developer mode with hot reload
 ├─ check_setup.bat         ← checks that everything needed is installed
+├─ test/                   ← your own test photos (ignored by Git, never uploaded)
 │
 ├─ backend/                         Python · FastAPI
 │  ├─ requirements.txt              packages to pip install
@@ -229,14 +250,42 @@ mm/
 └─ frontend/                        React 19 · Vite · Tailwind          (Praney)
    ├─ src/pages/   Home, NewMemory, Session, Weave, LanternWall, Models, MemoryCard
    ├─ src/components/   FilmPlayer, FamilyTV, MusicPicker, MemoryTile, Waveform, …
-   └─ dist/        built website served by the backend
+   └─ dist/        built website served by the backend (made by setup.bat / npm run build)
 ```
 
 API documentation (live, while running): **http://localhost:8000/docs**
 
 ---
 
-## 8. Troubleshooting
+## 9. Tested
+
+**Real test run — 13 Dec 2026.** We used 4 of our own photos (mountain road, group of friends,
+autumn park, beach) from a local `test/` folder and answered Lantern **by voice in Mandarin**.
+
+| Step | Result |
+|---|---|
+| Add photo + year / place / people, choose 國語 | ✅ |
+| Voice answer 「這是我們跟朋友一起去山上玩的照片…」 | ✅ Whisper *small* wrote it down correctly (offline) |
+| Follow-up question from Qwen2.5-3B | ✅ 「那天山上風聲如何？」 |
+| Story | ✅ 「山中歡樂 · Mountain Joy」, mood *joyful* |
+| Memory films | ✅ 4 films, 25–42 s, with voice, subtitles, transitions, music |
+| Lantern Wall · Family TV · memory card | ✅ all 4 memories shown and played |
+
+**Speed** (on the demo laptop with an RTX 4060): about **3.5 s** per follow-up question,
+**0.6 s** to transcribe a 7-second answer, a **44 s** film with 9 moving shots and 8 transitions.
+On a computer **without a graphics card** everything still works but is much slower
+(a question can take 1–2 minutes and a story several minutes) — use a GPU laptop for live demos.
+
+**Known limits**
+- Whisper understands Mandarin well, but Taiwanese and Hakka poorly — a helper can type those answers.
+- `qwen2.5:3b` cannot see the photo, and it sometimes mixes an English word into the Chinese story.
+  Press *Finish & weave* again for a new story, or use `gemma3:4b` (sees the photo, 3.3 GB).
+- Whisper can mishear similar-sounding words (e.g. 笑到 → 孝道) — fix the text by typing if needed.
+- A memory aid for families and care centres — **not** a medical treatment.
+
+---
+
+## 10. Troubleshooting
 
 | You see | Why | Fix |
 |---|---|---|
@@ -251,6 +300,8 @@ API documentation (live, while running): **http://localhost:8000/docs**
 | Chinese subtitles show boxes | font missing | `SUBTITLE_FONT=Microsoft JhengHei` in `.env` |
 | `ffmpeg is not recognized` | FFmpeg not on PATH | `winget install Gyan.FFmpeg`, then open a **new** window; or set `FFMPEG_BIN=` in `.env` |
 | Old design after an update | browser cache | press **Ctrl + F5** |
+| Blank page or `{"detail":"Not Found"}` at localhost:8000 | `frontend\dist` missing (fresh GitHub copy) | install Node.js, then run `setup.bat` (or `npm install` + `npm run build` in `frontend`) |
+| `decode_audio … unexpected keyword argument 'metadata_errors'` | PyAV 19 is too new for faster-whisper 1.2 | `pip install "av<19"` (already pinned in `requirements.txt`) |
 | Start fresh before the demo | — | stop the app, delete `backend\storage\db.sqlite` and the files in `photos\ audio\ thumbs\ tiles\` |
 
 Run **`check_setup.bat`** any time — it checks Python, FFmpeg, Ollama + model, packages,
@@ -258,7 +309,16 @@ Whisper, free disk space and whether port 8000 is free, and tells you what to fi
 
 ---
 
-## 9. Team
+## 11. Demo materials
+
+Kept outside the repo because the files are large (ask the team for a copy):
+- `AI_Memory_Lantern_Final_Presentation.pptx` — final slides with speaker notes and the test video inside
+- `AI_Memory_Lantern_Real_Test_Recording.mp4` — 3½-minute screen recording of the real test run
+- `AI_Memory_Lantern_Demo_VoiceOver.mp4` — guided demo with English voice-over
+
+---
+
+## 12. Team
 
 | Member | Part |
 |---|---|

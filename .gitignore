@@ -30,3 +30,6 @@ Thumbs.db
 
 # Generated music library (created on first run)
 backend/storage/music/library/
+
+# Personal test photos (never upload)
+test/

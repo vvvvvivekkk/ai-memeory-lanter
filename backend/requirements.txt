@@ -15,5 +15,6 @@ opencv-python-headless>=4.9
 
 # Speech-to-text (Whisper). Runs on CPU, or GPU if CUDA is set up.
 faster-whisper>=1.0
+av<19   # PyAV 19 breaks faster-whisper 1.2 audio decoding (Dec 2026)
 edge-tts
 opencc-python-reimplemented
