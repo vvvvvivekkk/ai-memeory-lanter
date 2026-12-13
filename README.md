@@ -277,15 +277,15 @@ mm/
 │  │  ├─ models/                    SQLite database (memories, turns, story, film)
 │  │  ├─ routes/                    upload · session · models · tiles · …
 │  │  └─ services/
-│  │     ├─ image_proc.py           photo restore + thumbnail         (Yang)
-│  │     ├─ whisper_asr.py          speech → text, low-memory safe     (Logesh)
-│  │     ├─ gemini_llm.py           questions + story (Ollama/Gemini)  (Vivek)
-│  │     ├─ video_render.py         moving shots, transitions, film   (Huang)
+│  │     ├─ image_proc.py           photo restore + thumbnail
+│  │     ├─ whisper_asr.py          speech → text, low-memory safe
+│  │     ├─ gemini_llm.py           questions + story (Ollama/Gemini)
+│  │     ├─ video_render.py         moving shots, transitions, film
 │  │     ├─ music_gen.py            composes the nostalgic music
 │  │     └─ tts.py · media_utils.py narrator voice · FFmpeg helpers
 │  └─ storage/                      photos · audio · films · music · db.sqlite
 │
-└─ frontend/                        ⚛️ React 19 · Vite · Tailwind      (Praney)
+└─ frontend/                        ⚛️ React 19 · Vite · Tailwind
    ├─ src/pages/       Home · NewMemory · Session · Weave · LanternWall · Models · MemoryCard
    ├─ src/components/  FilmPlayer · FamilyTV · MusicPicker · MemoryTile · Waveform …
    └─ dist/            built web page (made by setup.bat)
@@ -361,13 +361,13 @@ Kept outside the repo because the files are large (ask the team for a copy):
 
 ## 👥 Team
 
-| | Member | Part |
+| | Member | Student ID |
 |:---:|---|---|
-| 🟠 | **Vivek** (415410902) | AI questions + story (`gemini_llm.py`), integration |
-| 🟢 | **Logesh** (415410904) | Speech recognition (`whisper_asr.py`) |
-| 🟡 | **Praney** (415410908) | Frontend & user experience (React) |
-| 🔵 | **楊証文 Yang Zheng-Wen** (412410034) | Photo processing (`image_proc.py`) |
-| 🟤 | **黃士愷 Huang Shih-Kai** (413410026) | Backend API + film making (`video_render.py`) |
+| 🟠 | **Vivek** | 415410902 |
+| 🟢 | **Logesh** | 415410904 |
+| 🟡 | **Praney** | 415410908 |
+| 🔵 | **楊証文 Yang Zheng-Wen** | 412410034 |
+| 🟤 | **黃士愷 Huang Shih-Kai** | 413410026 |
 
 <p align="center">
   <b>🏮 Every old photo holds a story — let's keep it before it fades.</b><br>
